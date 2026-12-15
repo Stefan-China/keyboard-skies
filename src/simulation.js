@@ -35,15 +35,15 @@ export const gain = (u) => (u.step + 1) * (u.rebirth + 1) * (1 + u.trail + u.aur
 export function level(u) {
   let x = u.speed,
     i = 1
-  while (i < 100 && x >= i * 8 + 20) {
+  while (i < 100 && x >= i * 12 + 30) {
     x -= i * 5 + 10
     i++
   }
-  return [i, i === 100 ? 1 : x / (i * 8 + 20)]
+  return [i, i === 100 ? 1 : x / (i * 12 + 30)]
 }
 export function maximum(u) {
   let [l, f] = level(u)
-  return Math.min(9.8, 3.95 + 0.53 * (l - 1 + f) + Math.sqrt(u.speed) * 0.053)
+  return Math.min(9.8, 3.95 + 0.4 * (l - 1 + f) + Math.sqrt(u.speed) * 0.053)
 }
 export function game(u, notify = () => {}) {
   let p = {},
