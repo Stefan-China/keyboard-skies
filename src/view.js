@@ -45,7 +45,7 @@ function stroke(age) {
 export async function view() {
   const render = new T.WebGLRenderer({
     canvas: $('sky'),
-    antialias: true,
+    antialias: !mobile,
     alpha: true,
     powerPreference: 'high-performance',
   })
@@ -61,7 +61,7 @@ export async function view() {
     Object.entries(ART.maps).map(async ([name, jpeg]) => {
       const map = await loader.loadAsync(jpeg)
       map.wrapT = map.wrapS = T.RepeatWrapping
-      map.anisotropy = 4
+      map.anisotropy = mobile ? 2 : 4
       maps[name] = { value: map }
     }),
   )
@@ -297,8 +297,8 @@ export async function view() {
         0.65,
         Math.min(
           devicePixelRatio,
-          mobile ? 3.0 : 1.8,
-          Math.sqrt((mobile ? 2600000 : 3100000) / (w * h)),
+          mobile ? 2.0 : 1.8,
+          Math.sqrt((mobile ? 1600000 : 3100000) / (w * h)),
         ) * quality,
       ),
     )
@@ -568,7 +568,8 @@ export async function view() {
       }
     }
   }
-  let approach = 0,
+  let shadowTick = 0,
+  approach = 0,
     cx = 0,
     cy = 0,
     fov = 51,
@@ -700,7 +701,6 @@ export async function view() {
     lamp.position.set(p.x - 3.1, 7, z - 2.2)
     lamp.lookAt(p.x, 0, z)
     lamp.updateMatrixWorld()
-    uniforms.shadowMat.value.multiplyMatrices(lamp.projectionMatrix, lamp.matrixWorldInverse)
     fx.update(p, t, dt, render.domElement.height, save.less)
     weather(p, t, dt, region, quality * (mobile ? 0.69 : 1), save.less, uniforms.storm.value)
     if (t - probeTime > (mobile ? 0.51 : 0.195) || reset) {
@@ -721,8 +721,12 @@ export async function view() {
       render.render(scene, reflection)
       uniforms.mirrorPass.value = 0
     }
-    render.setRenderTarget(shade)
-    render.render(casts, lamp)
+    shadowTick++
+    if (!mobile || shadowTick % 2 === 0) {
+      uniforms.shadowMat.value.multiplyMatrices(lamp.projectionMatrix, lamp.matrixWorldInverse)
+      render.setRenderTarget(shade)
+      render.render(casts, lamp)
+    }
     const post = optics.begin(quality)
     render.render(scene, camera)
     render.autoClear = false
@@ -740,8 +744,8 @@ export async function view() {
     if (dt > 0.001) {
       frames++
       rate += dt
-      if (frames >= (mobile ? 55 : 110)) {
-        if (rate / frames > (mobile ? 0.055 : 0.027) && quality > 0.66) {
+      if (frames >= (mobile ? 40 : 110)) {
+        if (rate / frames > (mobile ? 0.042 : 0.027) && quality > 0.66) {
           quality *= 0.84
           resize()
         }
