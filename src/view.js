@@ -61,7 +61,7 @@ export async function view() {
     Object.entries(ART.maps).map(async ([name, jpeg]) => {
       const map = await loader.loadAsync(jpeg)
       map.wrapT = map.wrapS = T.RepeatWrapping
-      map.anisotropy = mobile ? 2 : 4
+      map.anisotropy = 4
       maps[name] = { value: map }
     }),
   )
@@ -297,8 +297,8 @@ export async function view() {
         0.65,
         Math.min(
           devicePixelRatio,
-          mobile ? 2.0 : 1.8,
-          Math.sqrt((mobile ? 1600000 : 3100000) / (w * h)),
+          mobile ? 3.0 : 1.8,
+          Math.sqrt((mobile ? 2600000 : 3100000) / (w * h)),
         ) * quality,
       ),
     )
@@ -741,7 +741,7 @@ export async function view() {
       frames++
       rate += dt
       if (frames >= (mobile ? 55 : 110)) {
-        if (rate / frames > (mobile ? 0.0218 : 0.027) && quality > 0.66) {
+        if (rate / frames > (mobile ? 0.055 : 0.027) && quality > 0.66) {
           quality *= 0.84
           resize()
         }
