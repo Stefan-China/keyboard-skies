@@ -35,11 +35,11 @@ export const gain = (u) => (u.step + 1) * (u.rebirth + 1) * (1 + u.trail + u.aur
 export function level(u) {
   let x = u.speed,
     i = 1
-  while (i < 100 && x >= i * 5 + 10) {
+  while (i < 100 && x >= i * 8 + 20) {
     x -= i * 5 + 10
     i++
   }
-  return [i, i === 100 ? 1 : x / (i * 5 + 10)]
+  return [i, i === 100 ? 1 : x / (i * 8 + 20)]
 }
 export function maximum(u) {
   let [l, f] = level(u)
@@ -445,7 +445,7 @@ export function game(u, notify = () => {}) {
           notify('strike', h.cx - p.x)
         }
       }
-      p.chase = Math.max(0, (runTime - 2.4) * (2.52 + p.stage * 0.134))
+      p.chase = Math.max(0, (runTime - 2.4) * (2.52 + p.stage * 0.134 + Math.min(u.times, 10) * 0.15))
       if (p.chase > 0 && p.chase >= rels + 0.1) lose('The storm caught up')
     }
   }

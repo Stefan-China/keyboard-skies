@@ -119,9 +119,9 @@ function updateSound() {
 }
 const groupNames = ['常青山谷', '灯笼之城', '冰川之冠']
 const choices = [
-  ['step', '步幅', '双倍', '三倍', '四倍', [2, 6, 12]],
-  ['trail', '拖尾', '玫瑰', '薄荷', '兰花', [1, 4, 9]],
-  ['aura', '光晕', '蜜金', '碧湾', '紫晶', [3, 7, 12]],
+  ['step', '步幅', '双倍', '三倍', '四倍', [4, 9, 18]],
+  ['trail', '拖尾', '玫瑰', '薄荷', '兰花', [2, 6, 12]],
+  ['aura', '光晕', '蜜金', '碧湾', '紫晶', [5, 11, 18]],
 ]
 const offer = (key, title, cost, detail) =>
   `<button class="offer" data-id="${key}" ${cost === null || cost > u.wins ? 'disabled' : ''}><span>${title}<small>${detail}</small></span><span>${cost === null ? '已满级' : cost + ' 场胜'}</span></button>`
