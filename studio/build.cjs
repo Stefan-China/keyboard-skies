@@ -62,7 +62,7 @@ async function build() {
     web.maps[name] = asset(name + '.webp', image)
     mobile.maps[name] = asset(
       'm-' + name + '.webp',
-      await tex.resize(512).webp({ quality: 77 }).toBuffer(),
+      await tex.resize(768).webp({ quality: 80 }).toBuffer(),
     )
   }
   const script = esbuild.buildSync({

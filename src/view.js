@@ -61,12 +61,12 @@ export async function view() {
     Object.entries(ART.maps).map(async ([name, jpeg]) => {
       const map = await loader.loadAsync(jpeg)
       map.wrapT = map.wrapS = T.RepeatWrapping
-      map.anisotropy = mobile ? 1 : 4
+      map.anisotropy = mobile ? 2 : 4
       maps[name] = { value: map }
     }),
   )
   const probe = new T.PerspectiveCamera(107, 1.77, 0.2, 220)
-  const worldMap = new T.WebGLRenderTarget(mobile ? 192 : 384, mobile ? 108 : 216, {
+  const worldMap = new T.WebGLRenderTarget(mobile ? 288 : 384, mobile ? 162 : 216, {
     generateMipmaps: true,
     minFilter: T.LinearMipmapLinearFilter,
   })
@@ -297,8 +297,8 @@ export async function view() {
         0.65,
         Math.min(
           devicePixelRatio,
-          mobile ? 1.78 : 1.8,
-          Math.sqrt((mobile ? 940000 : 3100000) / (w * h)),
+          mobile ? 2.0 : 1.8,
+          Math.sqrt((mobile ? 1600000 : 3100000) / (w * h)),
         ) * quality,
       ),
     )
